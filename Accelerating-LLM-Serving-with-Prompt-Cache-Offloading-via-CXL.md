@@ -54,7 +54,7 @@ To evaluate the effectiveness of prompt caching on CXL memory modules, we conduc
 For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT and the throughput across varying queries per second (QPS) levels. For the 4th experiment, we mirrored the most common deployment—a server with 1TB of host memory and eight GPUs (125GB of host memory per GPU)—and, since our next-generation CXL memory modules each offer 128GB, we based the test on a ~128GB CXL expansion.
 
 # 4. Evaluation
-## Scenario / Benchmark #1 - Typical Chatbot (Multi-turn Conversations) 
+## ✅ Scenario / Benchmark #1 - Typical Chatbot (Multi-turn Conversations) 
 
 Figure 3 illustrates the multi-turn conversation workload used in the experiment. Drawing on OpenAI's and Anthropic's prompt-cache TTL guidelines, we set the interval between turns in each conversations to 300 seconds. Additionally, we specified 600 concurrent users (conversations). 
 
@@ -84,7 +84,7 @@ Figure 6 and 7 show results under a 125GB host memory per GPU configuration, com
 <div align="center"> Figure 7. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
-## Scenario / Benchmark #2 - Agent-type Chatbot
+## ✅ Scenario / Benchmark #2 - Agent-type Chatbot
 OpenAI enables prompt caching only when the accumulated token count reaches at least 1,000, and as LLM services evolve into multi-agent architectures, sequence lengths continue to grow. In light of these LLM service trends, we developed a micro benchmark based on a multi-agent chatbot and incorporated it into our experiments. Additionally, with emerging code agents and long-document QA agents pushing context windows to 128K tokens (even up to 1M tokens in recent models), prompt lengths are expected to expand dramatically. 
 
 Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. Figure 8 represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
