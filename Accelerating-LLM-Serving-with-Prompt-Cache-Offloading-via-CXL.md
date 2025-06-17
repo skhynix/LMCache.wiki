@@ -10,7 +10,9 @@ In practical terms, this approach means handling peak traffic with more cost-eff
 # 2. Background and Motivation
 ## Prompt (Prefix) Caching
 Prompt (Prefix) caching is storing recently used prompt key-value pairs in GPU memory to reduce redundant re-computation and accelerate subsequent LLM queries.
-<div align="center">![image](https://github.com/user-attachments/assets/309f9871-acfd-43f2-bd6b-e6b4b294520d)</div>
+<div align="center">
+![image](https://github.com/user-attachments/assets/309f9871-acfd-43f2-bd6b-e6b4b294520d)
+</div>
 
 ## Prompt (Prefix) Cache Offloading
 Self-attention in Transformer-based LLMs computes pairwise interactions among all tokens, so its compute cost grows quadratically as O(n<sup>2</sup>) with sequence length. Generating KV states is relatively lightweight in GPU compute, but produces a memory footprint that also grows with O(n) as context windows lengthen. Without prompt cache offloading, per-request KV states quickly overwhelm limited GPU memory. While offloading to CPU DRAM can temporarily relieve GPU pressure, long-context requests (e.g., multi-turn conversations) and high concurrency can exhaust even high-end host memory, leading to repeated cache misses, redundant re-computation, and potential timeouts under peak load.
