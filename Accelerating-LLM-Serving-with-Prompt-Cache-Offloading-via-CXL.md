@@ -31,6 +31,7 @@ By leveraging CXL as a further tier of expandable, coherent memory, serving syst
 ![image](https://github.com/user-attachments/assets/5cb5b5f2-b3e1-48ee-836c-7cab300d91ba)
 <div align="center"> Figure 2. SK hynix CMM-DDR5 </div>  
 <br />
+
 # 3. Experimental Setup 🔍 
 ## Environment
 **[Software]**
