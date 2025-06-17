@@ -67,8 +67,13 @@ Leveraging LMCache’s multi-round QA benchmark as a foundation, we set the shar
 Figure 8 below represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
 ![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
 
-The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requests--so there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
+![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)
+![image](https://github.com/user-attachments/assets/6fbd046e-20d5-457e-bb76-ca2d6679ecfc)
 
+The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requests--so there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
+![image](https://github.com/user-attachments/assets/a23751a3-e299-4123-ae86-35a708400255)
+
+After initial turn, cache hits occur on the combined system+user prompt. AS queries per second (QPS) increase, the working set grows and consumes more memory. At QPS 1.6 with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
 
 # 5. To-be updated
 Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMcache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon.  
@@ -79,5 +84,5 @@ We are evaluating NVIDIA H100, the result of which will be updated soon, and set
 
 Experiments on 64K, 128K long context workloads targeting Coding Agents and Long-document QA Agents. 
 
-# 6. References
+# 6. Reference
 
