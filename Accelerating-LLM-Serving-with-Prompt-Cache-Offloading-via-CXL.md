@@ -76,7 +76,7 @@ Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit r
 experiments on 125GB/250GB
 ![image](https://github.com/user-attachments/assets/6fbd046e-20d5-457e-bb76-ca2d6679ecfc)
 
-The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requestsso there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
+The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requests, so there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
 ![image](https://github.com/user-attachments/assets/a23751a3-e299-4123-ae86-35a708400255)
 
 After initial turn, cache hits occur on the combined system+user prompt. AS queries per second (QPS) increase, the working set grows and consumes more memory. At QPS 1.6 with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
