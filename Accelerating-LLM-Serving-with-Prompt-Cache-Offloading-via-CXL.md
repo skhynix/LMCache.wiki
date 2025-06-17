@@ -61,10 +61,9 @@ For performance evaluation, we simulate real-world chat scenarios by replaying m
 
 ![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
 <div align="center"> Figure 3. Scenario #1. Multi-turn Conversations </div>  
-<br />
 
 ### **Results**
-Figure 4 compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in Figure 5, offloading prompt cache to both host DRAM and CXL memory 'boosted the cache hit rate by 31.2x and cut average TTFT by 32.9%' compared to host DRAM-only offloading.
+Figure 4 compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in Figure 5, offloading prompt cache to both host DRAM and CXL memory** boosted the cache hit rate by 31.2x and cut average TTFT by 32.9%** compared to host DRAM-only offloading.
 
 ![image](https://github.com/user-attachments/assets/145039f8-d3c0-41b7-a94d-97c05ebe358b)
 <div align="center"> Figure 4. TTFT Comparison: host 80GB vs. host+CXL 160GB </div>  
@@ -74,7 +73,7 @@ Figure 4 compares the per-request TTFT between 80GB host DRAM-only configuration
 <div align="center"> Figure 5. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
-Figure 6 and 7 show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a '4.1x increase in cache hit rate a 27% reduction in average TTFT'. Although increasing host memory from 80GB to 125GB did enhance cache hit rates and lower TTFT, the performance improvement delivered by CXL-driven memory expansion remained substantial.
+Figure 6 and 7 show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **4.1x increase in cache hit rate a 27% reduction in average TTFT**. Although increasing host memory from 80GB to 125GB did enhance cache hit rates and lower TTFT, the performance improvement delivered by CXL-driven memory expansion remained substantial.
 
 ![image](https://github.com/user-attachments/assets/2c542d6a-ef81-49c1-98e5-a7e126657959)
 <div align="center"> Figure 6. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
