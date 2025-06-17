@@ -12,9 +12,8 @@ In practical terms, this approach means handling peak traffic with more cost-eff
 ## Prompt (Prefix) Caching
 Prompt (Prefix) caching is storing recently used prompt key-value pairs in GPU memory to reduce redundant re-computation and accelerate subsequent LLM queries.
 
-<div align="center">
-<img src="https://github.com/user-attachments/assets/b6efee21-0495-4dc5-836f-3aa55b41700f" width="700px">
-Figure 1. Prompt Caching Example </div>  
+<img src="https://github.com/user-attachments/assets/b6efee21-0495-4dc5-836f-3aa55b41700f" style="display: block; margin: 0 auto; width:700px;"/>
+<div align="center">Figure 1. Prompt Caching Example </div>  
 <br />
 
 ![image](https://github.com/user-attachments/assets/b6efee21-0495-4dc5-836f-3aa55b41700f)
