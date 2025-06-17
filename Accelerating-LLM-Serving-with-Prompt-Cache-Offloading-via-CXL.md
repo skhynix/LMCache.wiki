@@ -136,13 +136,13 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 After initial turn, cache hits occur on the combined system+user prompt. As queries per second (QPS) increase, the working set grows and consumes more memory. At 1.6 QPS with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
 
 # 5. To-be updated
-* Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMCache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon.  
+* Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMCache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon. (~ Mid August)
 
-* DeepSeek supports prompt caching with storage system. The KV data for prompt cache is offloaded to the storage. In some papers like FlashGen, although the KV data is stored in the storage, the host memory plays an important role as hot cache. In the Fig. 15 of the FlashGen, as the memory capacity increases, the cache hit rate also increases. As the third scenario, we are considering the environment that the host memory and the storage system are used as prompt cache. In this scenario, we are going to evaluate the effect of memory capacity. 
+* DeepSeek supports prompt caching with storage system. The KV data for prompt cache is offloaded to the storage. In some papers like FlashGen, although the KV data is stored in the storage, the host memory plays an important role as hot cache. In the Fig. 15 of the FlashGen, as the memory capacity increases, the cache hit rate also increases. As the third scenario, we are considering the environment that the host memory and the storage system are used as prompt cache. In this scenario, we are going to evaluate the effect of memory capacity. (~ End of July)
 
-* We are evaluating NVIDIA H100, the result of which will be updated soon, and setting up NVIDIA H200. Next year, we are going to purchase B200. All of the evaluation results will be updated in this wiki page.
+* We are evaluating NVIDIA H100, the result of which will be updated soon, and setting up NVIDIA H200 (~ End of July). Next year, we are going to purchase B200. All of the evaluation results will be updated in this wiki page. 
 
-* Experiments on 64K, 128K long context workloads targeting code agents and long-document QA agents. 
+* Experiments on 64K, 128K long context workloads targeting code agents and long-document QA agents. (~ Mid August)
 
 # 6. Reference
 * vLLM: https://docs.vllm.ai/en/latest/ 
