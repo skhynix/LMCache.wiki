@@ -28,8 +28,7 @@ While host DRAM capacity is constrained to finite number of DIMM sockets on a mo
 
 By leveraging CXL as a further tier of expandable, coherent memory, serving systems maintain higher cache hit ratios, reduce TTFT, and stabilize throughput when both GPU and DRAM are fully committed. SK hynix's CXL 2.0-based CMM-DDR5 lineup includes a 96GB module that has completed customer validation, a 128GB variant now undergoing validation, and a 256GB CXL 2.0 DRAM module currently in active development.
 
-![image](https://github.com/user-attachments/assets/70eb33f5-c89d-417f-b8fa-c8820964c0fe)
-
+![image](https://github.com/user-attachments/assets/5cb5b5f2-b3e1-48ee-836c-7cab300d91ba)
 
 # 3. Experimental Setup 🔍 
 ## Environment
