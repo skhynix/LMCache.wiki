@@ -22,12 +22,12 @@ While host DRAM capacity is constrained to finite number of DIMM sockets on a mo
 
 # 3. Experimental Setup
 ## Environment
-[Software]
+**[Software]**
 * vLLM v0.9.1 V1 core
 * LMCache v0.3.1.dev45
 * CUDA 12.9
 
-[Hardware]
+**[Hardware]**
 * Intel Xeon Gold 6430/ NVIDIA A100 GPU 80GB/ 1TB Host Memory/ CMM-DDR5 96GB/ xFusion
 * Intel Xeon Gold 6548Y+/ NVIDIA H100 GPU 80GB/ 1TB Host Memory/ CMM-DDR5 96GB SuperMicro
 
