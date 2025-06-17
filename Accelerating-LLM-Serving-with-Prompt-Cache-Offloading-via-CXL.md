@@ -78,6 +78,7 @@ Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit r
 ![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)
 
 experiments on 125GB/250GB
+![image](https://github.com/user-attachments/assets/d2db7551-a555-4ff4-8d85-e422dc0b3b3f)
 ![image](https://github.com/user-attachments/assets/6fbd046e-20d5-457e-bb76-ca2d6679ecfc)
 
 ![image](https://github.com/user-attachments/assets/45b4688c-2ad9-41b0-a907-8e839789c7b3)
