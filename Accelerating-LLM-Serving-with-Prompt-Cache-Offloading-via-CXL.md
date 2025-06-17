@@ -67,5 +67,17 @@ Leveraging LMCache’s multi-round QA benchmark as a foundation, we set the shar
 Figure 8 below represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
 ![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
 
+The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requests--so there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
 
+
+# 5. To-be updated
+Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMcache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon.  
+
+DeepSeek supports prompt caching with storage system. The KV data for prompt cache is offloaded to the storage. In some papers like FlashGen, although the KV data is stored in the storage, the host memory plays an important role as hot cache. In the Fig. 15 of the FlashGen, as the memory capacity increases, the cache hit rate also increases. As the third scenario, we are considering the environment that the host memory and the storage system are used as prompt cache. In this scenario, we are going to evaluate the effect of memory capacity. 
+
+We are evaluating NVIDIA H100, the result of which will be updated soon, and setting up NVIDIA H200. Next year, we are going to purchase B200. All of the evaluation results will be updated in this wiki page.
+
+Experiments on 64K, 128K long context workloads targeting Coding Agents and Long-document QA Agents. 
+
+# 6. References
 
