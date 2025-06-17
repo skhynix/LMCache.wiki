@@ -12,7 +12,7 @@ In practical terms, this approach means handling peak traffic with more cost-eff
 ## Prompt (Prefix) Caching
 Prompt (Prefix) caching is storing recently used prompt key-value pairs in GPU memory to reduce redundant re-computation and accelerate subsequent LLM queries.
 ![image](https://github.com/user-attachments/assets/309f9871-acfd-43f2-bd6b-e6b4b294520d)
-<div align="center"> *Figure 1. Prompt Caching Example* </div>  
+<div align="center"> Figure 1. Prompt Caching Example </div>  
 <br />
 
 ## Prompt (Prefix) Cache Offloading
@@ -121,7 +121,7 @@ Figure 13 compares the TTFT over 30-minute run of user requests at various QPS l
 <div align="center"> Figure 13. TTFT Comparison across varying QPS levels : host 80GB vs. host+CXL 160GB </div>  
 <br />
 
-Figure 14 
+Figure 14 compares throughput (output tokens/sec, higher the better) and TPOT (ms/token, lower the better) at various QPS levels for an 80GB host-only configuration versus a 160GB host+CXL setup. Under host+CXL, throughput continues to climb as QPS rises, whereas with only 80GB of host memory, throughput plateaus once QPS exceeds 1.6, causing TPOT to increase in tandem. Although the host+CXL curve will eventually exhibit similar saturation at higher QPS, its breakpoint occurs at a significantly higher request rate than host-only setup. **This makes CXL-backed cache an attractive option for LLM service deployments that demand scalable, low-latency performance under growing load.**
 ![image](https://github.com/user-attachments/assets/aca837da-3b4d-4978-a217-8313d3f7b57e)
 <div align="center"> Figure 14. Throughput (tokens/sec) vs. Average TPOT (ms/token)  </div>  
 <br />
