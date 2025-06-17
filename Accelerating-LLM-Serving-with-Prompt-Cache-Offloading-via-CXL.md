@@ -143,4 +143,11 @@ After initial turn, cache hits occur on the combined system+user prompt. As quer
 * Experiments on 64K, 128K long context workloads targeting code agents and long-document QA agents. 
 
 # 6. Reference
-
+* vLLM: https://docs.vllm.ai/en/latest/ 
+* LMCache: https://docs.lmcache.ai/ 
+* NVIDIA Dynamo: https://docs.nvidia.com/dynamo/index.html 
+* CXL: https://computeexpresslink.org/ 
+* SK hynix CXL Expander: https://news.skhynix.com/sk-hynix-develops-ddr5-dram-cxltm-memory-to-expand-the-cxl-memory-ecosystem/
+* ShareGPT dataset: https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered
+* Qwen3-14B model: https://huggingface.co/Qwen/Qwen3-14B/tree/main
+* Flashgen: Zheng, Simeng, et al. "Flash-Gen: Spatio-temporal generator for flash memory systems." IEEE Transactions on Communications (2024). Liu, Aixin, et al. "Deepseek-v3 technical report." arXiv preprint arXiv:2412.19437 (2024). 
