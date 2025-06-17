@@ -11,6 +11,8 @@ In practical terms, this approach means handling peak traffic with more cost-eff
 ## Prompt (Prefix) Caching
 Prompt (Prefix) caching is storing recently used prompt key-value pairs in GPU memory to reduce redundant re-computation and accelerate subsequent LLM queries.
 ![image](https://github.com/user-attachments/assets/309f9871-acfd-43f2-bd6b-e6b4b294520d)
+<div align="center"> Figure 1. Prompt Caching Example </div>  
+<br />
 
 ## Prompt (Prefix) Cache Offloading
 Self-attention in Transformer-based LLMs computes pairwise interactions among all tokens, so its compute cost grows quadratically as O(n<sup>2</sup>) with sequence length. Generating KV states is relatively lightweight in GPU compute, but produces a memory footprint that also grows with O(n) as context windows lengthen. Without prompt cache offloading, per-request KV states quickly overwhelm limited GPU memory. While offloading to CPU DRAM can temporarily relieve GPU pressure, long-context requests (e.g., multi-turn conversations) and high concurrency can exhaust even high-end host memory, leading to repeated cache misses, redundant re-computation, and potential timeouts under peak load.
@@ -51,27 +53,37 @@ To evaluate the effectiveness of prompt caching on CXL memory modules, we conduc
 For setups ①, ②, and ③, we compared the average cache hit ratio, average TTFT and the throughput across varying queries per second (QPS) levels. For the ④-th experiment, we mirrored the most common deployment—a server with 1TB of host memory and eight GPUs (125GB of host memory per GPU)—and, since our next-generation CXL memory modules each offer 128GB, we based the test on a ~128GB CXL expansion.
 
 # 4. Evaluation
-## Scenario / Benchmark #1 - Normal Chatbot
+## Scenario / Benchmark #1 - Typical Chatbot (Multi-turn Conversations) 
 
-The figure below illustrates the multi-turn conversation workload used in the experiment. Drawing on OpenAI's and Anthropic's prompt-cache TTL guidelines, we set the interval between turns in each conversations to 300 seconds. Additionally, we specified 600 concurrent users (conversations). 
+Figure 3 illustrates the multi-turn conversation workload used in the experiment. Drawing on OpenAI's and Anthropic's prompt-cache TTL guidelines, we set the interval between turns in each conversations to 300 seconds. Additionally, we specified 600 concurrent users (conversations). 
 
 For performance evaluation, we simulate real-world chat scenarios by replaying multi-turn conversations drawn from ShareGPT dataset. After filtering out traces that began with the GPT's prior response, those containing repeated identical questions, or any instance in which a question or response exceeded the Qwen3-14B's maximum sequence length, we narrowed the original 90,000+ ShareGPT traces down to 60,000+ for our evaluation. These retained multi-turn conversations that average 3.42 turns each and span roughly 513 tokens per turn.
 
 ![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
+<div align="center"> Figure 3. Scenario #1. Multi-turn Conversations </div>  
+<br />
 
 ### **Results**
 
 Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 31.2x and cut average TTFT by 32.9% compared to host DRAM-only offloading.
 
 ![image](https://github.com/user-attachments/assets/145039f8-d3c0-41b7-a94d-97c05ebe358b)
+<div align="center"> Figure 4. TTFT Comparison: host 80GB vs. host+CXL 160GB </div>  
+<br />
 
 ![image](https://github.com/user-attachments/assets/a91e73d5-e48c-45db-8b60-27de68fe28c4)
+<div align="center"> Figure 5. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<br />
 
 Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt caching offloading delivered a 4.1x increase in cache hit rate a 27% reduction in TTFT.
 
 ![image](https://github.com/user-attachments/assets/2c542d6a-ef81-49c1-98e5-a7e126657959)
+<div align="center"> Figure 6. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
+<br />
 
 ![image](https://github.com/user-attachments/assets/35833897-555d-4425-b6f7-42a5808d0bad)
+<div align="center"> Figure 7. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<br />
 
 ## Scenario / Benchmark #2 - Agent-type Chatbot
 OpenAI enables prompt caching only when the accumulated token count reaches at least 1,000, and as LLM services evolve into multi-agent architectures, sequence lengths continue to grow. In light of these LLM service trends, we developed a micro benchmark based on a multi-agent chatbot and incorporated it into our experiments. Additionally, with emerging code agents and long-document QA agents are pushing context windows to 128K tokens (even up to 1M tokens in recent models), prompt lengths are expected to expand dramatically. 
@@ -79,27 +91,45 @@ OpenAI enables prompt caching only when the accumulated token count reaches at l
 Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. Figure below represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
 
 ![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
+<div align="center"> Figure 8. Scenario #2. Agent-type Chatbot </div>  
+<br />
 
 ### **Results**
 
 Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 1.5x and cut average TTFT by 25.3% compared to host DRAM-only offloading. We also evaluated a no-prompt-caching scenario; in that case, using 160GB of combined host+CXL memory reduced average TTFT by 77% compared to having prompt caching disabled.
 
 ![image](https://github.com/user-attachments/assets/5541a32b-895c-4806-9913-0764e75bc4c9)
+<div align="center"> Figure 9. TTFT Comparison: host 80GB vs. host+CXL 160GB vs. w/o prompt caching </div>  
+<br />
+
 
 ![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)
+<div align="center"> Figure 10. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<br />
 
 experiments on 125GB/250GB
 ![image](https://github.com/user-attachments/assets/d2db7551-a555-4ff4-8d85-e422dc0b3b3f)
+<div align="center"> Figure 11. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
+<br />
 
 ![image](https://github.com/user-attachments/assets/6fbd046e-20d5-457e-bb76-ca2d6679ecfc)
+<div align="center"> Figure 12. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<br />
+
 
 ![image](https://github.com/user-attachments/assets/45b4688c-2ad9-41b0-a907-8e839789c7b3)
+<div align="center"> Figure 13. TTFT Comparison across varying QPS levels : host 80GB vs. host+CXL 160GB </div>  
+<br />
 
 ![image](https://github.com/user-attachments/assets/aca837da-3b4d-4978-a217-8313d3f7b57e)
+<div align="center"> Figure 14. Throughput (tokens/sec) vs. Average TPOT (ms/token)  </div>  
+<br />
 
 The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requestsso there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
 
 ![image](https://github.com/user-attachments/assets/a23751a3-e299-4123-ae86-35a708400255)
+<div align="center"> Figure 15. Average TTFT and Cache Hit Rate  </div>  
+<br />
 
 After initial turn, cache hits occur on the combined system+user prompt. As queries per second (QPS) increase, the working set grows and consumes more memory. At QPS 1.6 with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
 
