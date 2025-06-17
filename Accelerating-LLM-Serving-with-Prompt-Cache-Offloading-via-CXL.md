@@ -73,7 +73,7 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 ### **Results**
 
 Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 1.5x and cut average TTFT by 25.3% compared to host DRAM-only offloading. We also evaluated a no-prompt-caching scenario; in that case, using 160GB of combined host+CXL memory reduced average TTFT by 77% compared to having prompt caching disabled. 
-
+![image](https://github.com/user-attachments/assets/5541a32b-895c-4806-9913-0764e75bc4c9)
 ![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)
 
 experiments on 125GB/250GB
