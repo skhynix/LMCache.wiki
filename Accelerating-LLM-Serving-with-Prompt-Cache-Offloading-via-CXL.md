@@ -84,9 +84,9 @@ Figure 6 and 7 show results under a 125GB host memory per GPU configuration, com
 <br />
 
 ## Scenario / Benchmark #2 - Agent-type Chatbot
-OpenAI enables prompt caching only when the accumulated token count reaches at least 1,000, and as LLM services evolve into multi-agent architectures, sequence lengths continue to grow. In light of these LLM service trends, we developed a micro benchmark based on a multi-agent chatbot and incorporated it into our experiments. Additionally, with emerging code agents and long-document QA agents are pushing context windows to 128K tokens (even up to 1M tokens in recent models), prompt lengths are expected to expand dramatically. 
+OpenAI enables prompt caching only when the accumulated token count reaches at least 1,000, and as LLM services evolve into multi-agent architectures, sequence lengths continue to grow. In light of these LLM service trends, we developed a micro benchmark based on a multi-agent chatbot and incorporated it into our experiments. Additionally, with emerging code agents and long-document QA agents pushing context windows to 128K tokens (even up to 1M tokens in recent models), prompt lengths are expected to expand dramatically. 
 
-Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. Figure below represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
+Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. Figure 8 represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
 
 ![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
 <div align="center"> Figure 8. Scenario #2. Agent-type Chatbot </div>  
@@ -94,7 +94,7 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 
 ### **Results**
 
-Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 1.5x and cut average TTFT by 25.3% compared to host DRAM-only offloading. We also evaluated a no-prompt-caching scenario; in that case, using 160GB of combined host+CXL memory reduced average TTFT by 77% compared to having prompt caching disabled.
+Figure 9 compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in Figure 10, offloading prompt cache to both host DRAM and CXL memory **boosted the cache hit rate by 1.5x and cut average TTFT by 25.3%** compared to host DRAM-only offloading. We also evaluated a no-prompt-caching scenario; in that case, using 160GB of combined host+CXL memory reduced average TTFT by 77% compared to having prompt caching disabled.
 
 ![image](https://github.com/user-attachments/assets/5541a32b-895c-4806-9913-0764e75bc4c9)
 <div align="center"> Figure 9. TTFT Comparison: host 80GB vs. host+CXL 160GB vs. w/o prompt caching </div>  
@@ -105,7 +105,8 @@ Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit r
 <div align="center"> Figure 10. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
-experiments on 125GB/250GB
+Figure 11 and 12 show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **2.1x increase in cache hit rate a 34% reduction in average TTFT**.
+
 ![image](https://github.com/user-attachments/assets/d2db7551-a555-4ff4-8d85-e422dc0b3b3f)
 <div align="center"> Figure 11. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
 <br />
@@ -114,16 +115,18 @@ experiments on 125GB/250GB
 <div align="center"> Figure 12. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
+Figure 13 
 
 ![image](https://github.com/user-attachments/assets/45b4688c-2ad9-41b0-a907-8e839789c7b3)
 <div align="center"> Figure 13. TTFT Comparison across varying QPS levels : host 80GB vs. host+CXL 160GB </div>  
 <br />
 
+Figure 14 
 ![image](https://github.com/user-attachments/assets/aca837da-3b4d-4978-a217-8313d3f7b57e)
 <div align="center"> Figure 14. Throughput (tokens/sec) vs. Average TPOT (ms/token)  </div>  
 <br />
 
-The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requestsso there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
+Figure 15 shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requestsso there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
 
 ![image](https://github.com/user-attachments/assets/a23751a3-e299-4123-ae86-35a708400255)
 <div align="center"> Figure 15. Average TTFT and Cache Hit Rate  </div>  
