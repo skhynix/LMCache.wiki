@@ -90,7 +90,6 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 
 ![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
 <div align="center"> Figure 8. Scenario #2. Agent-type Chatbot </div>  
-<br />
 
 ### **Results**
 
@@ -115,7 +114,7 @@ Figure 11 and 12 show results under a 125GB host memory per GPU configuration, c
 <div align="center"> Figure 12. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
-Figure 13 
+Figure 13 compares the TTFT over 30-minute run of user requests at various QPS levels, contrasting an 80GB host-only configuration with a 160GB host+CXL memory setup. In every scenario, once roughly 200 requests have been launched, all users complete their initial turn, triggering prompt cache hits and a temporary drop in TTFT. However, as request continue to queue, the system becomes bound by GPU processing throughput, causing TTFT to diverge upward. Notably, at 1.6 QPS, the curve for the host+CXL configuration diverges far more slowly—demonstrating that the added CXL-backed cache capacity not only raises service throughput under load but also leverages a lower-cost resource tier to prevent GPU timeouts during peak traffic, thereby enhancing overall LLM service system reliability.   
 
 ![image](https://github.com/user-attachments/assets/45b4688c-2ad9-41b0-a907-8e839789c7b3)
 <div align="center"> Figure 13. TTFT Comparison across varying QPS levels : host 80GB vs. host+CXL 160GB </div>  
@@ -132,7 +131,7 @@ Figure 15 shows TTFT and cache hit rate at the same time. In this benchmark, eve
 <div align="center"> Figure 15. Average TTFT and Cache Hit Rate  </div>  
 <br />
 
-After initial turn, cache hits occur on the combined system+user prompt. As queries per second (QPS) increase, the working set grows and consumes more memory. At QPS 1.6 with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
+After initial turn, cache hits occur on the combined system+user prompt. As queries per second (QPS) increase, the working set grows and consumes more memory. At 1.6 QPS with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
 
 # 5. To-be updated
 * Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMCache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon.  
