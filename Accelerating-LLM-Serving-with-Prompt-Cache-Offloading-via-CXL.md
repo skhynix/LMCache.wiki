@@ -24,7 +24,7 @@ OpenAI's default prompt cache TTL is approximately 5-10 minutes of inactivity, w
 ## CXL-based Memory Expansion
 While host DRAM capacity is constrained to finite number of DIMM sockets on a motherboard, CXL memory modules install into standard PCIe slots alongside GPUs and require no extra chipset support. Aggregating multiple CXL modules through PCIe switches creates a memory pool much larger than the host's DIMM slots permit. CXL.mem ensures cache-coherent access over PCIe, so CPUs and GPUs treat the expanded pool as a local memory, making it ideal for large prompt caches without software changes. By leveraging CXL as a further tier of expandable, coherent memory, serving systems maintain higher cache hit ratios, reduce TTFT, and stabilize throughput when both GPU and DRAM are fully committed. SK hynix's CXL 2.0-based CMM-DDR5 lineup includes a 96GB module that has completed customer validation, a 128GB variant now undergoing validation, and a 256GB CXL 2.0 DRAM module currently in active development. 
 
-# 3. Experimental Setup
+# 3. Experimental Setup 🔍 
 ## Environment
 **[Software]**
 * vLLM v0.9.1 V1 core
@@ -42,7 +42,7 @@ In modern servers, the number of PCIe lanes available on the CPU is inherently l
 
 ## Model
 We use Qwen3-14B in FP16 formatted version.\
-https://huggingface.co/Qwen/Qwen3-14B 
+🔗 https://huggingface.co/Qwen/Qwen3-14B 
 
 ## Comparisons
 To evaluate the effectiveness of prompt caching on CXL memory modules, we conducted experiments across four different memory-ratio and configuration setups. 
