@@ -1,0 +1,1 @@
+All CXL memory-related experimental results on this page are based on emulation, as the actual data is currently under internal security review. However, we have verified that the real-world results exhibit trends similar to those observed in the emulation.
