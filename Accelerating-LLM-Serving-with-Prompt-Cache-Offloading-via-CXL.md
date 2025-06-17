@@ -73,10 +73,14 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 ### **Results**
 
 Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 1.5x and cut average TTFT by 25.3% compared to host DRAM-only offloading. We also evaluated a no-prompt-caching scenario; in that case, using 160GB of combined host+CXL memory reduced average TTFT by 77% compared to having prompt caching disabled. 
+
 ![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)
 
 experiments on 125GB/250GB
 ![image](https://github.com/user-attachments/assets/6fbd046e-20d5-457e-bb76-ca2d6679ecfc)
+
+![image](https://github.com/user-attachments/assets/45b4688c-2ad9-41b0-a907-8e839789c7b3)
+
 
 The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requestsso there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
 ![image](https://github.com/user-attachments/assets/a23751a3-e299-4123-ae86-35a708400255)
