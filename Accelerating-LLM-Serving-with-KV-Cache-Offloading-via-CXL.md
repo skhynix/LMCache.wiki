@@ -29,7 +29,7 @@ While host DRAM capacity is constrained to finite number of DIMM sockets on a mo
 
 **[Hardware]**
 * Intel Xeon Gold 6430/ NVIDIA A100 GPU 80GB/ 1TB Host Memory/ CMM-DDR5 96GB/ xFusion
-* Intel Xeon Gold 6548Y+/ NVIDIA H100 GPU 80GB/ 1TB Host Memory/ CMM-DDR5 96GB SuperMicro
+* Intel Xeon Gold 6548Y+/ NVIDIA H100 GPU 80GB/ 1TB Host Memory/ CMM-DDR5 96GB/ SuperMicro
 
 In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so CXL memory modules cannot connect directly to the processor and instead attach to a shared PCIe switch (Figure 2). This PCIe switch serves as a hub, linking the CPUs, GPUs, and CXL memory modules together over the same high-speed fabric. On latest platforms such as Dell XE9680 and SuperMicro SYS-821GE-TNHR, you’ll find PCIe switches positioned between the CPU and GPUs; these switches also expose additional ports for NICS, NVMe drives, and, in the near future, CXL memory devices which enable seamless expansion of the system’s coherent memory pool without overloading CPU PCIe resources.
 
