@@ -50,5 +50,22 @@ For setups ①, ②, and ③, we compared the average cache hit ratio, average T
 
 # 4. Evaluation
 ## Scenario / Benchmark #1
+The Figure below illustrates the multi-turn conversation workload used in the experiment. Drawing on OpenAI’s and Anthropic’s prompt-cache TTL guidelines, we set the interval between turns in each conversations to 300 seconds. Additionally, we specified 600 concurrent users (conversations). 
+For performance evaluation, we simulate real-world chat scenarios by replaying multi-turn conversations drawn from ShareGPT dataset. After filtering out traces that began with the GPT’s prior response, those containing repeated identical questions, or any instance in which a question or response exceeded the Qwen3-14B’s maximum sequence length, we narrowed the original 90,000+ ShareGPT traces down to 60,000+ for our evaluation. These retained multi-turn conversations that average 3.42 turns each and span roughly 513 tokens per turn.
+
 ![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
+
+**Results**
+Compared to offloading prompt cache to host DRAM alone, using host+CXL offloading yielded a 31.2x higher cache hit rate and a 32.9% reduction in average TTFT.
+
+Building on the experimental setup described above – in a typical server deployment with 125GB of host memory per GPU – we found that, compared to host-only offloading, using both host and CXL for prompt caching offloading delivered a 4.1x increase in cache hit rate a 27% reduction in TTFT. 
+
+## Scenario / Benchmark #2
+OpenAI enables prompt caching only when the accumulated token count reaches at least 1,000, and as LLM services evolve into multi-agent architectures, sequence lengths continue to grow. In light of these LLM service trends, we developed a micro benchmark based on a multi-agent chatbot and incorporated it into our experiments. Additionally, with emerging code agents and long-document QA agents are pushing context windows to 128K tokens (even up to 1M tokens in recent models), prompt lengths are expected to expand dramatically. 
+
+Leveraging LMCache’s multi-round QA benchmark as a foundation, we set the shared system prompt and each user’s history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. According t
+Figure 8 below represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
+![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
+
+
 
