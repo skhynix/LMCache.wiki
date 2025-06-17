@@ -29,7 +29,8 @@ While host DRAM capacity is constrained to finite number of DIMM sockets on a mo
 By leveraging CXL as a further tier of expandable, coherent memory, serving systems maintain higher cache hit ratios, reduce TTFT, and stabilize throughput when both GPU and DRAM are fully committed. SK hynix's CXL 2.0-based CMM-DDR5 lineup includes a 96GB module that has completed customer validation, a 128GB variant now undergoing validation, and a 256GB CXL 2.0 DRAM module currently in active development.
 
 ![image](https://github.com/user-attachments/assets/5cb5b5f2-b3e1-48ee-836c-7cab300d91ba)
-
+<div align="center"> Figure 2. SK hynix CMM-DDR5 </div>  
+<br />
 # 3. Experimental Setup 🔍 
 ## Environment
 **[Software]**
@@ -42,9 +43,9 @@ By leveraging CXL as a further tier of expandable, coherent memory, serving syst
 * Intel Xeon Gold 6548Y+/ NVIDIA H100 GPU 80GB/ 1TB Host Memory/ SK hynix CMM-DDR5 96GB/ SuperMicro
 
 ![image](https://github.com/user-attachments/assets/f179e708-86a6-4899-b612-a5521d8ede9f)
-<div align="center"> Figure 2. CXL-accelerated LLM Serving Architecture</div>  
+<div align="center"> Figure 3. CXL-accelerated LLM Serving Architecture</div>  
 <br />
-In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so CXL memory modules cannot connect directly to the processor and instead attach to a shared PCIe switch (<u>Figure 2</u>).
+In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so CXL memory modules cannot connect directly to the processor and instead attach to a shared PCIe switch (<u>Figure 3</u>).
 This PCIe switch serves as a hub, linking the CPUs, GPUs, and CXL memory modules together over the same high-speed fabric. On latest platforms such as Dell XE9680 and SuperMicro SYS-821GE-TNHR, you'll find PCIe switches positioned between the CPU and GPUs; these switches also expose additional ports for NICS, NVMe drives, and, in the near future, CXL memory devices which enable seamless expansion of the system's coherent memory pool without overloading CPU PCIe resources.
 
 ## Model
@@ -63,80 +64,79 @@ For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT an
 # 4. Evaluation
 ## ✅ Scenario / Benchmark #1 - Typical Chatbot (Multi-turn Conversations) 
 
-<u>Figure 3</u> illustrates the multi-turn conversation workload used in the experiment. Drawing on OpenAI's and Anthropic's prompt-cache TTL guidelines, we set the interval between turns in each conversations to 300 seconds. Additionally, we specified 600 concurrent users (conversations). 
+<u>Figure 4</u> illustrates the multi-turn conversation workload used in the experiment. Drawing on OpenAI's and Anthropic's prompt-cache TTL guidelines, we set the interval between turns in each conversations to 300 seconds. Additionally, we specified 600 concurrent users (conversations). 
 
 For performance evaluation, we simulate real-world chat scenarios by replaying multi-turn conversations drawn from ShareGPT dataset. After filtering out traces that began with the GPT's prior response, those containing repeated identical questions, or any instance in which a question or response exceeded the Qwen3-14B's maximum sequence length, we narrowed the original 90,000+ ShareGPT traces down to 60,000+ for our evaluation. These retained multi-turn conversations that average 3.42 turns each and span roughly 513 tokens per turn.
 
 ![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
-<div align="center"> Figure 3. Scenario #1. Multi-turn Conversations </div>  
+<div align="center"> Figure 4. Scenario #1. Multi-turn Conversations </div>  
 
 ### **Results**
-<u>Figure 4</u> compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in <u>Figure 5</u>, offloading prompt cache to both host DRAM and CXL memory **boosted the cache hit rate by 31.2x and cut average TTFT by 32.9%** compared to host DRAM-only offloading.
+<u>Figure 5</u> compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in <u>Figure 6</u>, offloading prompt cache to both host DRAM and CXL memory **boosted the cache hit rate by 31.2x and cut average TTFT by 32.9%** compared to host DRAM-only offloading.
 
 ![image](https://github.com/user-attachments/assets/145039f8-d3c0-41b7-a94d-97c05ebe358b)
-<div align="center"> Figure 4. TTFT Comparison: host 80GB vs. host+CXL 160GB </div>  
+<div align="center"> Figure 5. TTFT Comparison: host 80GB vs. host+CXL 160GB </div>  
 <br />
 
 ![image](https://github.com/user-attachments/assets/a91e73d5-e48c-45db-8b60-27de68fe28c4)
-<div align="center"> Figure 5. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<div align="center"> Figure 6. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
-<u>Figure 6 and 7</u> show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **4.1x increase in cache hit rate a 27% reduction in average TTFT**. Although increasing host memory from 80GB to 125GB did enhance cache hit rates and lower TTFT, the performance improvement delivered by CXL-driven memory expansion remained substantial.
+<u>Figure 7 and 8</u> show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **4.1x increase in cache hit rate a 27% reduction in average TTFT**. Although increasing host memory from 80GB to 125GB did enhance cache hit rates and lower TTFT, the performance improvement delivered by CXL-driven memory expansion remained substantial.
 
 ![image](https://github.com/user-attachments/assets/2c542d6a-ef81-49c1-98e5-a7e126657959)
-<div align="center"> Figure 6. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
+<div align="center"> Figure 7. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
 <br />
 
 ![image](https://github.com/user-attachments/assets/35833897-555d-4425-b6f7-42a5808d0bad)
-<div align="center"> Figure 7. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<div align="center"> Figure 8. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
 ## ✅ Scenario / Benchmark #2 - Agent-type Chatbot
 OpenAI enables prompt caching only when the accumulated token count reaches at least 1,000, and as LLM services evolve into multi-agent architectures, sequence lengths continue to grow. In light of these LLM service trends, we developed a micro benchmark based on a multi-agent chatbot and incorporated it into our experiments. Additionally, with emerging code agents and long-document QA agents pushing context windows to 128K tokens (even up to 1M tokens in recent models), prompt lengths are expected to expand dramatically. 
 
-Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. <u>Figure 8</u> represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
+Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. <u>Figure 9</u> represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
 
 ![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
-<div align="center"> Figure 8. Scenario #2. Agent-type Chatbot </div>  
+<div align="center"> Figure 9. Scenario #2. Agent-type Chatbot </div>  
 
 ### **Results**
 
-<u>Figure 9</u> compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in <u>Figure 10</u>, offloading prompt cache to both host DRAM and CXL memory **boosted the cache hit rate by 1.5x and cut average TTFT by 25.3%** compared to host DRAM-only offloading. We also evaluated a no-prompt-caching scenario; in that case, using 160GB of combined host+CXL memory reduced average TTFT by 77% compared to having prompt caching disabled.
+<u>Figure 10</u> compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in <u>Figure 11</u>, offloading prompt cache to both host DRAM and CXL memory **boosted the cache hit rate by 1.5x and cut average TTFT by 25.3%** compared to host DRAM-only offloading. We also evaluated a no-prompt-caching scenario; in that case, using 160GB of combined host+CXL memory reduced average TTFT by 77% compared to having prompt caching disabled.
 
 ![image](https://github.com/user-attachments/assets/5541a32b-895c-4806-9913-0764e75bc4c9)
-<div align="center"> Figure 9. TTFT Comparison: host 80GB vs. host+CXL 160GB vs. w/o prompt caching </div>  
+<div align="center"> Figure 10. TTFT Comparison: host 80GB vs. host+CXL 160GB vs. w/o prompt caching </div>  
 <br />
-
 
 ![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)
-<div align="center"> Figure 10. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<div align="center"> Figure 11. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
-<u>Figure 11 and 12</u> show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **2.1x increase in cache hit rate a 34% reduction in average TTFT**.
+<u>Figure 12 and 13</u> show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **2.1x increase in cache hit rate a 34% reduction in average TTFT**.
 
 ![image](https://github.com/user-attachments/assets/d2db7551-a555-4ff4-8d85-e422dc0b3b3f)
-<div align="center"> Figure 11. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
+<div align="center"> Figure 12. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
 <br />
 
 ![image](https://github.com/user-attachments/assets/6fbd046e-20d5-457e-bb76-ca2d6679ecfc)
-<div align="center"> Figure 12. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<div align="center"> Figure 13. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
-<u>Figure 13</u> compares the TTFT over 30-minute run of user requests at various QPS levels, contrasting an 80GB host-only configuration with a 160GB host+CXL memory setup. In every scenario, once roughly 200 requests have been launched, all users complete their initial turn, triggering prompt cache hits and a temporary drop in TTFT. However, as request continue to queue, the system becomes bound by GPU processing throughput, causing TTFT to diverge upward. Notably, at 1.6 QPS, the curve for the host+CXL configuration diverges far more slowly—demonstrating that the added CXL-backed cache capacity not only **raises service throughput under load** but also **leverages a lower-cost resource tier to prevent GPU timeouts during peak traffic, thereby enhancing overall LLM service system reliability.**  
+<u>Figure 14</u> compares the TTFT over 30-minute run of user requests at various QPS levels, contrasting an 80GB host-only configuration with a 160GB host+CXL memory setup. In every scenario, once roughly 200 requests have been launched, all users complete their initial turn, triggering prompt cache hits and a temporary drop in TTFT. However, as request continue to queue, the system becomes bound by GPU processing throughput, causing TTFT to diverge upward. Notably, at 1.6 QPS, the curve for the host+CXL configuration diverges far more slowly—demonstrating that the added CXL-backed cache capacity not only **raises service throughput under load** but also **leverages a lower-cost resource tier to prevent GPU timeouts during peak traffic, thereby enhancing overall LLM service system reliability.**  
 
 ![image](https://github.com/user-attachments/assets/45b4688c-2ad9-41b0-a907-8e839789c7b3)
-<div align="center"> Figure 13. TTFT Comparison across varying QPS levels : host 80GB vs. host+CXL 160GB </div>  
+<div align="center"> Figure 14. TTFT Comparison across varying QPS levels : host 80GB vs. host+CXL 160GB </div>  
 <br />
 
-<u>Figure 14</u> compares throughput (output tokens/sec, higher the better) and TPOT (ms/token, lower the better) at various QPS levels for an 80GB host-only configuration versus a 160GB host+CXL setup. Under host+CXL, throughput continues to climb as QPS rises, whereas with only 80GB of host memory, throughput plateaus once QPS exceeds 1.6, causing TPOT to increase in tandem. Although the host+CXL curve will eventually exhibit similar saturation at higher QPS, its breakpoint occurs at a significantly higher request rate than host-only setup. **This makes CXL-backed cache an attractive option for LLM service deployments that demand scalable, low-latency performance under growing load.**
+<u>Figure 15</u> compares throughput (output tokens/sec, higher the better) and TPOT (ms/token, lower the better) at various QPS levels for an 80GB host-only configuration versus a 160GB host+CXL setup. Under host+CXL, throughput continues to climb as QPS rises, whereas with only 80GB of host memory, throughput plateaus once QPS exceeds 1.6, causing TPOT to increase in tandem. Although the host+CXL curve will eventually exhibit similar saturation at higher QPS, its breakpoint occurs at a significantly higher request rate than host-only setup. **This makes CXL-backed cache an attractive option for LLM service deployments that demand scalable, low-latency performance under growing load.**
 ![image](https://github.com/user-attachments/assets/aca837da-3b4d-4978-a217-8313d3f7b57e)
-<div align="center"> Figure 14. Throughput (tokens/sec) vs. Average TPOT (ms/token)  </div>  
+<div align="center"> Figure 15. Throughput (tokens/sec) vs. Average TPOT (ms/token)  </div>  
 <br />
 
-<u>Figure 15</u> shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requestsso there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
+<u>Figure 16</u> shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requestsso there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
 
 ![image](https://github.com/user-attachments/assets/a23751a3-e299-4123-ae86-35a708400255)
-<div align="center"> Figure 15. Average TTFT and Cache Hit Rate  </div>  
+<div align="center"> Figure 16. Average TTFT and Cache Hit Rate  </div>  
 <br />
 
 After initial turn, cache hits occur on the combined system+user prompt. As queries per second (QPS) increase, the working set grows and consumes more memory. At 1.6 QPS with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
