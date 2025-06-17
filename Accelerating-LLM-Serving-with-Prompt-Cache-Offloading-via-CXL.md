@@ -81,7 +81,7 @@ experiments on 125GB/250GB
 ![image](https://github.com/user-attachments/assets/6fbd046e-20d5-457e-bb76-ca2d6679ecfc)
 
 ![image](https://github.com/user-attachments/assets/45b4688c-2ad9-41b0-a907-8e839789c7b3)
-
+![image](https://github.com/user-attachments/assets/aca837da-3b4d-4978-a217-8313d3f7b57e)
 
 The figure below shows TTFT and cache hit rate at the same time. In this benchmark, every query includes a combined system + user prompt before the actual conversation. The system prompt is 1K tokens and identical across all requestsso there is a single, shared prompt cache entry. On the other hand, the user prompt is 2K tokens and unique to each query, resulting in a separate prompt cache entry per user request.
 ![image](https://github.com/user-attachments/assets/a23751a3-e299-4123-ae86-35a708400255)
