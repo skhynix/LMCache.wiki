@@ -1,7 +1,7 @@
 # 1. Introduction
 Welcome to the CXL-accelerated LLM serving wiki! Here, we explore how cutting-edge memory-expansion techniques can dramatically improve the performance and cost-efficiency of large-language-model (LLM) inference services.
 
-In our experiments, we focused on **offloading prompt-related KV cache to Compute Express Link(CXL) memory—a lower-cost, high-capacity resource tier—to alleviate on-GPU and host DRAM memory pressure.** Using two leading open-sourced serving engines, vLLM V1 and LMCache, we demonstrated that integrating CXL memory into the serving stack raises the prompt cache hit ratio significantly. As cache hits climb, we observe notable reductions in time-to-first-token (TTFT), ensuring faster initial responses.
+In our experiments, we focused on **offloading prompt-related KV cache to Compute Express Link (CXL) memory—a lower-cost, high-capacity resource tier—to alleviate on-GPU and host DRAM memory pressure.** Using two leading open-sourced serving engines, vLLM V1 and LMCache, we demonstrated that integrating CXL memory into the serving stack raises the prompt cache hit ratio significantly. As cache hits climb, we observe notable reductions in time-to-first-token (TTFT), ensuring faster initial responses.
 
 By leveraging CXL to extend the available memory footprint for prompt caching – much like expanding GPU and host DRAM pools—we effectively enlarge the cache capacity itself. This enlarged cache allows the serving system to retain more prompt context closer to the compute, reducing cache misses and smoothing out bursty workloads without risking GPU-side timeouts. 
 
