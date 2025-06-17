@@ -58,8 +58,8 @@ For performance evaluation, we simulate real-world chat scenarios by replaying m
 
 ### **Results**
 Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 31.2x and cut average TTFT by 32.9% compared to host DRAM-only offloading.
-![image](https://github.com/user-attachments/assets/a91e73d5-e48c-45db-8b60-27de68fe28c4)
 ![image](https://github.com/user-attachments/assets/79473dbf-b363-40fa-bda6-f96e5cceec3f)
+![image](https://github.com/user-attachments/assets/a91e73d5-e48c-45db-8b60-27de68fe28c4)
 
 Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt caching offloading delivered a 4.1x increase in cache hit rate a 27% reduction in TTFT. 
 
