@@ -55,7 +55,7 @@ For performance evaluation, we simulate real-world chat scenarios by replaying m
 
 ![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
 
-**Results**\
+### **Results**\
 Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 31.2x and cut average TTFT by 32.9% compared to host DRAM-only offloading. 
 
 Building on the experimental setup described above – in a typical server deployment with 125GB of host memory per GPU – we found that, compared to host-only offloading, using both host and CXL for prompt caching offloading delivered a 4.1x increase in cache hit rate a 27% reduction in TTFT. 
@@ -66,6 +66,7 @@ OpenAI enables prompt caching only when the accumulated token count reaches at l
 Leveraging LMCache’s multi-round QA benchmark as a foundation, we set the shared system prompt and each user’s history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. Figure below represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
 ![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
 
+### **Results**\
 Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 1.5x and cut average TTFT by 25.3% compared to host DRAM-only offloading. We also evaluated a no-prompt-caching scenario; in that case, using 160GB of combined host+CXL memory reduced average TTFT by 77% compared to having prompt caching disabled. 
 ![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)
 
