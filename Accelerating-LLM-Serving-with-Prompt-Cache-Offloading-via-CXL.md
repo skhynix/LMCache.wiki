@@ -6,7 +6,7 @@ In our experiments, we focused on **offloading prompt-related KV cache to Comput
 
 By leveraging CXL to extend the available memory footprint for prompt caching—much like expanding GPU and host DRAM pools—we effectively enlarge the cache capacity itself. This enlarged cache allows the serving system to retain more prompt context closer to the compute, reducing cache misses and smoothing out bursty workloads without risking GPU-side timeouts. 
 
-In practical terms, this approach means handling peak traffic with more cost-effective memory resources, maintaining steady throughput and low latency, and ultimately driving down infrastructure expenses. Whether you're running an on-premise cluster or a cloud-based AI service, these findings chart a clear path to scaling smarter, and more economically.
+In practical terms, **this approach means handling peak traffic with more cost-effective memory resources, maintaining steady throughput and low latency, and ultimately driving down infrastructure expenses.** Whether you're running an on-premise cluster or a cloud-based AI service, these findings chart a clear path to scaling smarter, and more economically.
 
 # 2. Background and Motivation
 ## Prompt (Prefix) Caching
