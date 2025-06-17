@@ -50,3 +50,5 @@ For setups ①, ②, and ③, we compared the average cache hit ratio, average T
 
 # 4. Evaluation
 ## Scenario / Benchmark #1
+![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
+
