@@ -38,7 +38,7 @@ While host DRAM capacity is constrained to finite number of DIMM sockets on a mo
 ![image](https://github.com/user-attachments/assets/f179e708-86a6-4899-b612-a5521d8ede9f)
 <div align="center"> Figure 2. CXL-accelerated LLM Serving Architecture</div>  
 <br />
-In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so CXL memory modules cannot connect directly to the processor and instead attach to a shared PCIe switch (Figure 2). This PCIe switch serves as a hub, linking the CPUs, GPUs, and CXL memory modules together over the same high-speed fabric. On latest platforms such as Dell XE9680 and SuperMicro SYS-821GE-TNHR, you'll find PCIe switches positioned between the CPU and GPUs; these switches also expose additional ports for NICS, NVMe drives, and, in the near future, CXL memory devices which enable seamless expansion of the system's coherent memory pool without overloading CPU PCIe resources.
+In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so CXL memory modules cannot connect directly to the processor and instead attach to a shared PCIe switch (<u>Figure 2<u/>). This PCIe switch serves as a hub, linking the CPUs, GPUs, and CXL memory modules together over the same high-speed fabric. On latest platforms such as Dell XE9680 and SuperMicro SYS-821GE-TNHR, you'll find PCIe switches positioned between the CPU and GPUs; these switches also expose additional ports for NICS, NVMe drives, and, in the near future, CXL memory devices which enable seamless expansion of the system's coherent memory pool without overloading CPU PCIe resources.
 
 ## Model
 We use Qwen3-14B in FP16 formatted version.\
@@ -87,7 +87,7 @@ For performance evaluation, we simulate real-world chat scenarios by replaying m
 ## ✅ Scenario / Benchmark #2 - Agent-type Chatbot
 OpenAI enables prompt caching only when the accumulated token count reaches at least 1,000, and as LLM services evolve into multi-agent architectures, sequence lengths continue to grow. In light of these LLM service trends, we developed a micro benchmark based on a multi-agent chatbot and incorporated it into our experiments. Additionally, with emerging code agents and long-document QA agents pushing context windows to 128K tokens (even up to 1M tokens in recent models), prompt lengths are expected to expand dramatically. 
 
-Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. Figure 8 represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
+Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. <u>Figure 8<u/> represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
 
 ![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
 <div align="center"> Figure 8. Scenario #2. Agent-type Chatbot </div>  
