@@ -96,7 +96,7 @@ After initial turn, cache hits occur on the combined system+user prompt. As quer
 
 * We are evaluating NVIDIA H100, the result of which will be updated soon, and setting up NVIDIA H200. Next year, we are going to purchase B200. All of the evaluation results will be updated in this wiki page.
 
-* Experiments on 64K, 128K long context workloads targeting Coding Agents and Long-document QA Agents. 
+* Experiments on 64K, 128K long context workloads targeting code agents and long-document QA agents. 
 
 # 6. Reference
 
