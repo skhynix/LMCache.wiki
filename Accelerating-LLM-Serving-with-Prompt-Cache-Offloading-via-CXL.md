@@ -31,8 +31,8 @@ While host DRAM capacity is constrained to finite number of DIMM sockets on a mo
 * CUDA 12.9
 
 **[Hardware]**
-* Intel Xeon Gold 6430/ NVIDIA A100 GPU 80GB/ 1TB Host Memory/ CMM-DDR5 96GB/ xFusion
-* Intel Xeon Gold 6548Y+/ NVIDIA H100 GPU 80GB/ 1TB Host Memory/ CMM-DDR5 96GB/ SuperMicro
+* Intel Xeon Gold 6430/ NVIDIA A100 GPU 80GB/ 1TB Host Memory/ SK hynix CMM-DDR5 96GB/ xFusion
+* Intel Xeon Gold 6548Y+/ NVIDIA H100 GPU 80GB/ 1TB Host Memory/ SK hynix CMM-DDR5 96GB/ SuperMicro
 
 ![image](https://github.com/user-attachments/assets/f179e708-86a6-4899-b612-a5521d8ede9f)
 <div align="center"> Figure 2. CXL-accelerated LLM Serving Architecture</div>  
@@ -46,11 +46,11 @@ https://huggingface.co/Qwen/Qwen3-14B
 ## Comparisons
 To evaluate the effectiveness of prompt caching on CXL memory modules, we conducted experiments across four different memory-ratio and configuration setups. 
 1. 80GB of Host DRAM per GPU
-2. 80GB of Host DRAM and 80GB of CXL Memory per GPU (Total 160GB per GPU) 
+2. 80GB of Host DRAM and 80GB of CXL memory per GPU (Total 160GB per GPU) 
 3. w/o prefix caching 
-4. 125GB of Host DRAM and 125GB of CXL Memory per GPU (Total 250GB per GPU)
+4. 125GB of Host DRAM and 125GB of CXL memory per GPU (Total 250GB per GPU)
 
-For setups ①, ②, and ③, we compared the average cache hit ratio, average TTFT and the throughput across varying queries per second (QPS) levels. For the ④-th experiment, we mirrored the most common deployment—a server with 1TB of host memory and eight GPUs (125GB of host memory per GPU)—and, since our next-generation CXL memory modules each offer 128GB, we based the test on a ~128GB CXL expansion.
+For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT and the throughput across varying queries per second (QPS) levels. For the 4th experiment, we mirrored the most common deployment—a server with 1TB of host memory and eight GPUs (125GB of host memory per GPU)—and, since our next-generation CXL memory modules each offer 128GB, we based the test on a ~128GB CXL expansion.
 
 # 4. Evaluation
 ## Scenario / Benchmark #1 - Typical Chatbot (Multi-turn Conversations) 
@@ -62,10 +62,8 @@ For performance evaluation, we simulate real-world chat scenarios by replaying m
 ![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
 <div align="center"> Figure 3. Scenario #1. Multi-turn Conversations </div>  
 <br />
-
 ### **Results**
-
-Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit rate by 31.2x and cut average TTFT by 32.9% compared to host DRAM-only offloading.
+Figure 4 compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in Figure 5, offloading prompt cache to both host DRAM and CXL memory 'boosted the cache hit rate by 31.2x and cut average TTFT by 32.9%' compared to host DRAM-only offloading.
 
 ![image](https://github.com/user-attachments/assets/145039f8-d3c0-41b7-a94d-97c05ebe358b)
 <div align="center"> Figure 4. TTFT Comparison: host 80GB vs. host+CXL 160GB </div>  
@@ -75,7 +73,7 @@ Offloading prompt cache to both host DRAM and CXL memory boosted the cache hit r
 <div align="center"> Figure 5. (a) Cache Hit Rate, (b) Average TTFT </div>  
 <br />
 
-Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt caching offloading delivered a 4.1x increase in cache hit rate a 27% reduction in TTFT.
+Figure 6 and 7 show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a '4.1x increase in cache hit rate a 27% reduction in average TTFT'. Although increasing host memory from 80GB to 125GB did enhance cache hit rates and lower TTFT, the performance improvement delivered by CXL-driven memory expansion remained substantial.
 
 ![image](https://github.com/user-attachments/assets/2c542d6a-ef81-49c1-98e5-a7e126657959)
 <div align="center"> Figure 6. TTFT Comparison: host 125GB vs. host+CXL 250GB </div>  
