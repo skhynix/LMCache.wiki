@@ -62,6 +62,7 @@ For performance evaluation, we simulate real-world chat scenarios by replaying m
 ![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
 <div align="center"> Figure 3. Scenario #1. Multi-turn Conversations </div>  
 <br />
+
 ### **Results**
 Figure 4 compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in Figure 5, offloading prompt cache to both host DRAM and CXL memory 'boosted the cache hit rate by 31.2x and cut average TTFT by 32.9%' compared to host DRAM-only offloading.
 
