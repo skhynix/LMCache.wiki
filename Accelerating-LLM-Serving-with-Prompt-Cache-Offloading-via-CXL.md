@@ -46,7 +46,7 @@ By leveraging CXL as a further tier of expandable, coherent memory, serving syst
 <p align="center"><img src="https://github.com/user-attachments/assets/66204c72-5703-499d-b398-428138963460", width="1000"></p>
 <div align="center"> <em> Figure 3. CXL-accelerated LLM Serving Architecture </em> </div>  
 <br />
-In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so CXL memory modules cannot connect directly to the processor and instead attach to a shared PCIe switch (<u>Figure 3</u>).
+In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so in our setup, CXL memory modules are attached to a shared PCIe switch instead of being directly connected to the processor(<u>Figure 3</u>).
 This PCIe switch serves as a hub, linking the CPUs, GPUs, and CXL memory modules together over the same high-speed fabric. On latest platforms such as Dell XE9680 and SuperMicro SYS-821GE-TNHR, you'll find PCIe switches positioned between the CPU and GPUs; these switches also expose additional ports for NICS, NVMe drives, and in the near future, CXL memory devices which enable seamless expansion of the system's coherent memory pool without overloading CPU PCIe resources.
 
 ## Model
@@ -67,7 +67,7 @@ For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT an
 
 <u>Figure 4</u> illustrates the multi-turn conversation workload used in the experiment. Drawing on OpenAI's and Anthropic's prompt-cache TTL guidelines, we set the interval between turns in each conversations to 300 seconds. Additionally, we specified 600 concurrent users (conversations). 
 
-For performance evaluation, we simulate real-world chat scenarios by replaying multi-turn conversations drawn from ShareGPT dataset. After filtering out traces that began with the GPT's prior response, those containing repeated identical questions, or any instance in which a question or response exceeded the Qwen3-14B's maximum sequence length, we narrowed the original 90,000+ ShareGPT traces down to 60,000+ for our evaluation. These retained multi-turn conversations that average 3.42 turns each and span roughly 513 tokens per turn.
+For performance evaluation, we simulate real-world chat scenarios by replaying multi-turn conversations drawn from ShareGPT dataset. After filtering out traces that began with the GPT's prior response, those containing consecutive questions before receiving a GPT response, or any instance in which a question or response exceeded the Qwen3-14B's maximum sequence length, we narrowed the original 90,000+ ShareGPT traces down to 60,000+ for our evaluation. These retained multi-turn conversations that average 3.42 turns each and span roughly 513 tokens per turn.
 
 <p align="center"><img src="https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d"></p>
 <div align="center"> <em> Figure 4. Scenario #1. Multi-turn Conversations </em> </div>  
