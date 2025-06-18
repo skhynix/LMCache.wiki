@@ -113,13 +113,13 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 <div align="center"> <em> Figure 11. (a) Cache Hit Rate, (b) Average TTFT </em> </div>  
 <br />
 
-<u>Figure 12 and 13</u> show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **2.1x increase in cache hit rate a 34% reduction in average TTFT**.
+<u>Figure 12 and 13</u> show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **2.1x increase in cache hit rate a 57% reduction in average TTFT**.
 
 <p align="center"><img src="https://github.com/user-attachments/assets/d2db7551-a555-4ff4-8d85-e422dc0b3b3f">
 <div align="center"> <em> Figure 12. TTFT Comparison: host 125GB vs. host+CXL 250GB </em> </div>  
 <br />
 
-<p align="center"><img src="https://github.com/user-attachments/assets/6fbd046e-20d5-457e-bb76-ca2d6679ecfc", width="900"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/f2014036-53f6-4b98-846d-790c5de83d34", width="900"></p>
 <div align="center"> <em> Figure 13. (a) Cache Hit Rate, (b) Average TTFT </em> </div>  
 <br />
 
