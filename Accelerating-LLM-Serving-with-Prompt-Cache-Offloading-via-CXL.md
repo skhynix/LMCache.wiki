@@ -12,7 +12,7 @@ In practical terms, **this approach means handling peak traffic with more cost-e
 ## Prompt (Prefix) Caching
 Prompt (Prefix) caching is storing recently used prompt key-value pairs in GPU memory to reduce redundant re-computation and accelerate subsequent LLM queries.
 ![image](https://github.com/user-attachments/assets/b6efee21-0495-4dc5-836f-3aa55b41700f)
-<div align="center"> Figure 1. Prompt Caching Example </div>  
+<div align="center"><em> Figure 1. Prompt Caching Example </em></div>  
 <br />
 
 ## Prompt (Prefix) Cache Offloading
@@ -44,7 +44,7 @@ By leveraging CXL as a further tier of expandable, coherent memory, serving syst
 * Intel Xeon Gold 6548Y+/ NVIDIA H100 GPU 80GB/ 1TB Host Memory/ SK hynix CMM-DDR5 96GB/ SuperMicro
 
 ![image](https://github.com/user-attachments/assets/f179e708-86a6-4899-b612-a5521d8ede9f)
-<div align="center"> Figure 3. CXL-accelerated LLM Serving Architecture</div>  
+<div align="center"> <em> Figure 3. CXL-accelerated LLM Serving Architecture </em> </div>  
 <br />
 In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so CXL memory modules cannot connect directly to the processor and instead attach to a shared PCIe switch (<u>Figure 3</u>).
 This PCIe switch serves as a hub, linking the CPUs, GPUs, and CXL memory modules together over the same high-speed fabric. On latest platforms such as Dell XE9680 and SuperMicro SYS-821GE-TNHR, you'll find PCIe switches positioned between the CPU and GPUs; these switches also expose additional ports for NICS, NVMe drives, and, in the near future, CXL memory devices which enable seamless expansion of the system's coherent memory pool without overloading CPU PCIe resources.
@@ -70,17 +70,17 @@ For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT an
 For performance evaluation, we simulate real-world chat scenarios by replaying multi-turn conversations drawn from ShareGPT dataset. After filtering out traces that began with the GPT's prior response, those containing repeated identical questions, or any instance in which a question or response exceeded the Qwen3-14B's maximum sequence length, we narrowed the original 90,000+ ShareGPT traces down to 60,000+ for our evaluation. These retained multi-turn conversations that average 3.42 turns each and span roughly 513 tokens per turn.
 
 ![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
-<div align="center"> Figure 4. Scenario #1. Multi-turn Conversations </div>  
+<div align="center"> <em> Figure 4. Scenario #1. Multi-turn Conversations </em> </div>  
 
 ### **Results**
 <u>Figure 5</u> compares the per-request TTFT between 80GB host DRAM-only configuration and the 160GB host+CXL configuration. As shown in <u>Figure 6</u>, offloading prompt cache to both host DRAM and CXL memory **boosted the cache hit rate by 31.2x and cut average TTFT by 32.9%** compared to host DRAM-only offloading.
 
 ![image](https://github.com/user-attachments/assets/145039f8-d3c0-41b7-a94d-97c05ebe358b)
-<div align="center"> Figure 5. TTFT Comparison: host 80GB vs. host+CXL 160GB </div>  
+<div align="center"> <em> Figure 5. TTFT Comparison: host 80GB vs. host+CXL 160GB </em> </div>  
 <br />
 
 ![image](https://github.com/user-attachments/assets/a91e73d5-e48c-45db-8b60-27de68fe28c4)
-<div align="center"> Figure 6. (a) Cache Hit Rate, (b) Average TTFT </div>  
+<div align="center"> <em> Figure 6. (a) Cache Hit Rate, (b) Average TTFT </em> </div>  
 <br />
 
 <u>Figure 7 and 8</u> show results under a 125GB host memory per GPU configuration, comparing the 125GB host-only setup to a host+CXL setup with 250GB of total memory per GPU. Building on the experimental setup described above—in a typical server deployment with 125GB of host memory per GPU—we found that, compared to host-only offloading, using both host and CXL for prompt cache offloading delivered a **4.1x increase in cache hit rate a 27% reduction in average TTFT**. Although increasing host memory from 80GB to 125GB did enhance cache hit rates and lower TTFT, the performance improvement delivered by CXL-driven memory expansion remained substantial.
