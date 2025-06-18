@@ -46,7 +46,7 @@ By leveraging CXL as a further tier of expandable, coherent memory, serving syst
 <p align="center"><img src="https://github.com/user-attachments/assets/66204c72-5703-499d-b398-428138963460", width="1000"></p>
 <div align="center"> <em> Figure 3. CXL-accelerated LLM Serving Architecture </em> </div>  
 <br />
-In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so in our setup, CXL memory modules are attached to a shared PCIe switch instead of being directly connected to the processor(<u>Figure 3</u>).
+In modern servers, the number of PCIe lanes available on the CPU is inherently limited, so in our setup, CXL memory modules are attached to a shared PCIe switch instead of being directly connected to the processor (<u>Figure 3</u>).
 This PCIe switch serves as a hub, linking the CPUs, GPUs, and CXL memory modules together over the same high-speed fabric. On latest platforms such as Dell XE9680 and SuperMicro SYS-821GE-TNHR, you'll find PCIe switches positioned between the CPU and GPUs; these switches also expose additional ports for NICS, NVMe drives, and in the near future, CXL memory devices which enable seamless expansion of the system's coherent memory pool without overloading CPU PCIe resources.
 
 ## Model
