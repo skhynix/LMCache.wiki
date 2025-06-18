@@ -69,7 +69,7 @@ For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT an
 
 For performance evaluation, we simulate real-world chat scenarios by replaying multi-turn conversations drawn from ShareGPT dataset. After filtering out traces that began with the GPT's prior response, those containing repeated identical questions, or any instance in which a question or response exceeded the Qwen3-14B's maximum sequence length, we narrowed the original 90,000+ ShareGPT traces down to 60,000+ for our evaluation. These retained multi-turn conversations that average 3.42 turns each and span roughly 513 tokens per turn.
 
-![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)
+<p align="center">![image](https://github.com/user-attachments/assets/613d195d-e85a-439d-89ea-fe77a38e979d)</p>
 <div align="center"> <em> Figure 4. Scenario #1. Multi-turn Conversations </em> </div>  
 
 ### **Results**
@@ -79,7 +79,7 @@ For performance evaluation, we simulate real-world chat scenarios by replaying m
 <div align="center"> <em> Figure 5. TTFT Comparison: host 80GB vs. host+CXL 160GB </em> </div>  
 <br />
 
-![image](https://github.com/user-attachments/assets/a91e73d5-e48c-45db-8b60-27de68fe28c4)
+<p align="center">![image](https://github.com/user-attachments/assets/a91e73d5-e48c-45db-8b60-27de68fe28c4)</p>
 <div align="center"> <em> Figure 6. (a) Cache Hit Rate, (b) Average TTFT </em> </div>  
 <br />
 
@@ -98,7 +98,7 @@ OpenAI enables prompt caching only when the accumulated token count reaches at l
 
 Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared system prompt and each user's history prompt to 1K and 2K respectively. We then curated the ShareGPT dataset to include only multi-turn conversations with five or more turns for the final workload. <u>Figure 9</u> represents the case when QPS is 0.6 and the number of users is 160. Under this configuration, the TTL is approximately 266 seconds.
 
-![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)
+<p align="center">![image](https://github.com/user-attachments/assets/fe208130-8a1e-464a-9077-ef8839533cdd)</p>
 <div align="center"> <em> Figure 9. Scenario #2. Agent-type Chatbot </em> </div>  
 
 ### **Results**
@@ -109,7 +109,7 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 <div align="center"> <em> Figure 10. TTFT Comparison: host 80GB vs. host+CXL 160GB vs. w/o prompt caching </em> </div>  
 <br />
 
-![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)
+<p align="center">![image](https://github.com/user-attachments/assets/1bf97748-9386-431e-a87a-d6e5029ba630)</p>
 <div align="center"> <em> Figure 11. (a) Cache Hit Rate, (b) Average TTFT </em> </div>  
 <br />
 
@@ -140,7 +140,7 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 <div align="center"> <em> Figure 16. Average TTFT and Cache Hit Rate </em> </div>  
 <br />
 
-After initial turn, cache hits occur on the combined system+user prompt. As queries per second (QPS) increase, the working set grows and consumes more memory. At 1.6 QPS with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
+After initial turn, cache hits occur on the combined system+user prompt. As QPS increases, the working set grows and consumes more memory. At 1.6 QPS with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
 
 # 5. To-be updated
 * Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMCache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon. (~ Mid August)
