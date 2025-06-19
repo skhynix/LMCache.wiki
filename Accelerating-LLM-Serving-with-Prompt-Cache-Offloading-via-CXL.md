@@ -160,5 +160,5 @@ After initial turn, cache hits occur on the combined system+user prompt. As QPS 
 * SK hynix CXL Expander: https://news.skhynix.com/sk-hynix-develops-ddr5-dram-cxltm-memory-to-expand-the-cxl-memory-ecosystem/
 * ShareGPT dataset: https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered
 * Qwen3-14B model: https://huggingface.co/Qwen/Qwen3-14B/tree/main
-* Flashgen: Zheng, Simeng, et al. "Flash-Gen: Spatio-temporal generator for flash memory systems." IEEE Transactions on Communications (2024).
-* Liu, Aixin, et al. "Deepseek-v3 technical report." arXiv preprint arXiv:2412.19437 (2024). 
+* FlaghGen: Jinwoo Jeong and Jeongseob Ahn. "Accelerating LLM Serving for Multi-turn Dialogues with Efficient Resource Management." In Proc. of ACM ASPLOS. 2025.
+* Liu, Aixin, et al. "Deepseek-v3 technical report." arXiv preprint arXiv:2412.19437. 2024.
