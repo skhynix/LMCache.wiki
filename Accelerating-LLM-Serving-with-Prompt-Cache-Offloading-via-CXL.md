@@ -26,7 +26,7 @@ Meanwhile, GPU compute throughput continues to improve at rapid rate—NVIDIA GP
 ## CXL-based Memory Expansion
 While host DRAM capacity is constrained to finite number of DIMM sockets on a motherboard, CXL memory modules install into standard PCIe slots alongside GPUs and require no extra chipset support. Aggregating multiple CXL modules through PCIe switches creates a memory pool much larger than the host's DIMM slots permit. CXL.mem ensures cache-coherent access over PCIe, so CPUs and GPUs treat the expanded pool as a local memory, making it ideal for large prompt caches without software changes.
 
-By leveraging CXL as a further tier of expandable, coherent memory, serving systems maintain higher cache hit ratios, reduce TTFT, and stabilize throughput when both GPU and host DRAM are fully committed. SK hynix's CXL 2.0-based CMM-DDR5 lineup includes a 96GB module that has completed customer validation, a 128GB variant now undergoing validation, and a 256GB CXL 2.0 DRAM module currently in active development.
+By leveraging CXL as a further tier of expandable, coherent memory, serving systems maintain higher cache hit ratios, reduce TTFT, and stabilize throughput when both GPU and host DRAM are fully committed. **SK hynix's CXL 2.0-based CMM-DDR5** lineup includes a 96GB module that has completed customer validation, a 128GB variant now undergoing validation, and a 256GB CXL 2.0 DRAM module currently in active development.
 
 <p align="center"><img src="https://github.com/user-attachments/assets/5cb5b5f2-b3e1-48ee-836c-7cab300d91ba" width="400"></p>
 <div align="center"><em> Figure 2. SK hynix CMM-DDR5 </em></div>  
@@ -144,13 +144,13 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 After initial turn, cache hits occur on the combined system+user prompt. As QPS increases, the working set grows and consumes more memory. At 1.6 QPS with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
 
 # 5. To-be updated
-* Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMCache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon. <em>(~ Mid August)</em>
+* Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMCache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon <em>(~ Mid August)</em>.
 
 * DeepSeek supports prompt caching with storage system. The KV data for prompt cache is offloaded to the storage. In some papers like FlashGen, although the KV data is stored in the storage, the host memory plays an important role as hot cache. In the Fig. 15 of the FlashGen, as the memory capacity increases, the cache hit rate also increases. As the third scenario, we are considering the environment that the host memory and the storage system are used as prompt cache. In this scenario, we are going to evaluate the effect of memory capacity <em>(~ End of July)</em>.
 
 * We are currently conducting experiments on NVIDIA H100, the result of which will be updated soon. The NVIDIA H200 is being set up <em>(~ End of July)</em>, with plans to deploy the NVIDIA B200 next year. All of the evaluation results will be updated in this wiki page. 
 
-* Experiments on 64K, 128K long context workloads targeting code agents and long-document QA agents. <em>(~ Mid August)</em>
+* Experiments on 64K, 128K long context workloads targeting code agents and long-document QA agents <em>(~ Mid August)</em>.
 
 # 6. Reference
 * vLLM: https://docs.vllm.ai/en/latest/ 
