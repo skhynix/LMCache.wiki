@@ -2,7 +2,7 @@
 Welcome to the CXL-accelerated LLM serving wiki!😊 <br />
 Here, we explore how cutting-edge memory-expansion techniques can dramatically improve the performance and cost-efficiency of large-language-model (LLM) inference services.
 
-In our experiments, we focused on **offloading prompt-related KV cache to Compute Express Link (CXL) memory—a lower-cost, high-capacity resource tier—to alleviate on-GPU and host DRAM memory pressure.** Using two leading open-sourced serving engines, vLLM V1 and LMCache, we demonstrated that integrating CXL memory into the serving stack raises the prompt cache hit ratio significantly. As cache hits climb, we observe a notable reduction in time-to-first-token (TTFT), leading to faster initial responses and a corresponding improvement in overall throughput.
+In our experiments, we focused on **offloading prompt-related KV cache to Compute Express Link (CXL) memory—a lower-cost, high-capacity resource tier—to alleviate on-GPU and host DRAM memory pressure.** Using two leading open-sourced serving engines, vLLM V1 and LMCache, we demonstrated that integrating CXL memory into the serving stack raises the prompt cache hit ratio significantly. As cache hits climb, we observe a notable reduction in time-to-first-token (TTFT), leading to faster initial responses, and a corresponding improvement in overall throughput.
 
 By leveraging CXL to extend the available memory footprint for prompt caching—much like expanding GPU and host DRAM pools—we effectively enlarge the cache capacity itself. This enlarged cache allows the serving system to retain more prompt context closer to the compute, reducing cache misses and smoothing out bursty workloads without risking GPU-side timeouts. 
 
@@ -144,13 +144,13 @@ Leveraging LMCache's multi-round QA benchmark as a foundation, we set the shared
 After initial turn, cache hits occur on the combined system+user prompt. As QPS increases, the working set grows and consumes more memory. At 1.6 QPS with 80GB of host memory, the accumulated working set exceeds available capacity after roughly 200 requests, causing cache hits to decline and TTFT to spike. In contrast, with 160GB of host + CXL memory, the working set does not exceed capacity. Consequently, expanding memory capacity sustains prompt-cache benefits across more requests and boosts overall system throughput. 
 
 # 5. To-be updated
-* Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMCache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon. (~ Mid August)
+* Recently, NVIDIA released Dynamo inference framework, which supports prompt cache offloading. In this wiki page, we use vLLM for serving system and LMCache for prompt caching. We are setting up the Dynamo for the same evaluation, and it will be updated soon. <em>(~ Mid August)</em>
 
-* DeepSeek supports prompt caching with storage system. The KV data for prompt cache is offloaded to the storage. In some papers like FlashGen, although the KV data is stored in the storage, the host memory plays an important role as hot cache. In the Fig. 15 of the FlashGen, as the memory capacity increases, the cache hit rate also increases. As the third scenario, we are considering the environment that the host memory and the storage system are used as prompt cache. In this scenario, we are going to evaluate the effect of memory capacity. (~ End of July)
+* DeepSeek supports prompt caching with storage system. The KV data for prompt cache is offloaded to the storage. In some papers like FlashGen, although the KV data is stored in the storage, the host memory plays an important role as hot cache. In the Fig. 15 of the FlashGen, as the memory capacity increases, the cache hit rate also increases. As the third scenario, we are considering the environment that the host memory and the storage system are used as prompt cache. In this scenario, we are going to evaluate the effect of memory capacity <em>(~ End of July)</em>.
 
-* We are currently conducting experiments on NVIDIA H100, the result of which will be updated soon. The NVIDIA H200 is being set up(~ End of July), with plans to deploy the NVIDIA B200 next year. All of the evaluation results will be updated in this wiki page. 
+* We are currently conducting experiments on NVIDIA H100, the result of which will be updated soon. The NVIDIA H200 is being set up <em>(~ End of July)</em>, with plans to deploy the NVIDIA B200 next year. All of the evaluation results will be updated in this wiki page. 
 
-* Experiments on 64K, 128K long context workloads targeting code agents and long-document QA agents. (~ Mid August)
+* Experiments on 64K, 128K long context workloads targeting code agents and long-document QA agents. <em>(~ Mid August)</em>
 
 # 6. Reference
 * vLLM: https://docs.vllm.ai/en/latest/ 
