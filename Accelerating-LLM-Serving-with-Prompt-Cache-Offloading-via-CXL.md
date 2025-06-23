@@ -57,8 +57,9 @@ We use Qwen3-14B in FP16 formatted version.\
 To evaluate the effectiveness of prompt caching on CXL memory modules, we conducted experiments across four different memory-ratio and configuration setups. 
 1. 80GB of Host DRAM per GPU
 2. 80GB of Host DRAM and 80GB of CXL memory per GPU (Total 160GB per GPU) 
-3. w/o prefix caching 
-4. 125GB of Host DRAM and 125GB of CXL memory per GPU (Total 250GB per GPU)
+3. w/o prefix caching
+4. 125GB of Host DRAM per GPU
+5. 125GB of Host DRAM and 125GB of CXL memory per GPU (Total 250GB per GPU)
 
 For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT and the throughput across varying queries per second (QPS) levels. For the 4th experiment, we mirrored the most common deployment—a server with 1TB of host memory and 8 GPUs (125GB of host memory per GPU)—and since our next-generation CXL memory modules each offer 128GB, we based the test on a ~128GB CXL expansion.
 
