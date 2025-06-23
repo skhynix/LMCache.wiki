@@ -61,7 +61,7 @@ To evaluate the effectiveness of prompt caching on CXL memory modules, we conduc
 4. 125GB of Host DRAM per GPU
 5. 125GB of Host DRAM and 125GB of CXL memory per GPU (Total 250GB per GPU)
 
-For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT and the throughput across varying queries per second (QPS) levels. For the 4th experiment, we mirrored the most common deployment—a server with 1TB of host memory and 8 GPUs (125GB of host memory per GPU)—and since our next-generation CXL memory modules each offer 128GB, we based the test on a ~128GB CXL expansion.
+For setups 1, 2, and 3, we compared the average cache hit ratio, average TTFT and the throughput across varying queries per second (QPS) levels. For setups 4 and 5, we mirrored the most common deployment—a server with 1TB of host memory and 8 GPUs (125GB of host memory per GPU)—and since our next-generation CXL memory modules each offer 128GB, we based the test on a ~128GB CXL expansion.
 
 # 4. Evaluation
 ## ✅ Scenario / Benchmark #1 - Typical Chatbot (Multi-turn Conversations) 
