@@ -1,3 +1,3 @@
 # 1. Introduction
 Welcome to the SSD-backed Prompt Caching wiki!😊 <br />
-This wiki explores how prompt caching is changing the performance bottlenecks of LLM serving systems and why storage bandwidth is becoming increasingly important. We summarize our findings on SSD-backed prompt caching, discuss practical optimization techniques for approaching memory-class latency, and outline future architectural directions including KVSSD and flash-near-GPU architectures. 
+This wiki explores how prompt caching is changing the performance bottlenecks of Large Language Model (LLM) serving systems and why storage bandwidth is becoming increasingly important. We summarize our findings on SSD-backed prompt caching, discuss practical optimization techniques for approaching memory-class latency, and outline future architectural directions including KVSSD and flash-near-GPU architectures. 
