@@ -49,6 +49,8 @@ throughput. However, this parallelism is not automatically realized by applicati
 <div align="center"><em> Figure 2. Internal and external SSD parallelism. </em></div>  
 <br />
 
+In this work, we systematically analyze both internal and external factors that determine SSD performance for LLM prompt caching. Through extensive empirical evaluation, we identify parameter configurations that fully exploit device-level parallelism and maximize effective SSD bandwidth, avoiding common under-utilization pitfalls. By carefully tuning I/O parameters, optimizing file granularity, and leveraging multi-SSD parallelism, we design an SSD-based prompt cache that approaches the practical device-to-GPU interconnect bandwidth limit—achieving near memory-class TTFT even when KV data reside on SSDs.
+
 **Internal Parallelism**
 
 Within a single SSD, throughput depends heavily on:
@@ -67,6 +69,8 @@ Multi-SSD configurations therefore become necessary for maximizing storage bandw
 
 # 6. Achieving Memory-Class Latency with SSDs
 Using the optimized SSD configuration, we evaluate both synthetic and realistic LLM serving workloads.
+All experiments are conducted using SSD-based prompt cache offloading with **LMCache v0.3.1** integrated into the **vLLM v0.9.1** serving stack.
+We use the **Qwen3-14B** model on a **single NVIDIA H100 (PCIe) GPU**. The GPU connects via a PCIe Gen5 x16 interface, providing a theoretical peak bandwidth of 64 GB/s per direction. The storage backend consists of NVMe SSDs attached to the same PCIe 5.0 fabric.
 
 **Microbenchmark Results**
 
