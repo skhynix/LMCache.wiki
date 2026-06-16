@@ -26,7 +26,9 @@ Without prompt caching (Fig. 1a), prefill is compute-bound; the GPU must regener
 Overall, as the prefix hit rate increases, the prefill bottleneck progressively shifts from GPU compute to interconnect bandwidth.** Achieving low TTFT therefore requires maximizing effective interconnect bandwidth utilization and minimizing data transfer overhead.**
 
 <p align="center"><img width="589" height="305" alt="image" src="https://github.com/user-attachments/assets/7dc0062e-f07e-4ac4-9231-09fdab1147c7" />
-<div align="center"><em> Figure 1. TTFT comparison across GPUs under non-cached (compute-bound) and cached (bandwidth-bound) prefill for an input sequence of 4K tokens. </em></div>  
+<div align="center"><em> Figure 1. TTFT comparison across GPUs under non-cached (compute-bound)
+
+and cached (bandwidth-bound) prefill for an input sequence of 4K tokens. </em></div>  
 <br />
 
 
@@ -177,7 +179,9 @@ time fluctuations even under the optimized (OPT) configuration. Figure. 8b furth
 <p align="center"><img width="636" height="238" alt="image" src="https://github.com/user-attachments/assets/a727d4e8-b2b9-4d14-adf2-134d4a2d891a" />
 <div align="center"><em> Figure 8. I/O latency behavior under optimized SSD retrieval:
 
-(a) per-chunk I/O latency showing non-uniform service times, and (b) time-varying I/O queue depth showing initial queue buildup and irregular request completion intervals. </em></div>  
+(a) per-chunk I/O latency showing non-uniform service times,
+
+and (b) time-varying I/O queue depth showing initial queue buildup and irregular request completion intervals. </em></div>  
 <br />
 
 # 9. Future Directions: From SSD Optimization to Hardware Co-Design
