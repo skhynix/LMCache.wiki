@@ -206,12 +206,12 @@ Second, architectures such as NVIDIA GH200 offer much higher host-accelerator ba
 **We believe AI infrastructure will increasingly depend on tighter memory-storage-accelerator co-design, where storage evolves from a passive capacity tier into an active performance tier.**
 
 # 10. References 
-[1] I. Gim, G. Chen, S.-s. Lee, N. Sarda, A. Khandelwal, and L. Zhong, “Prompt cache: Modular attention reuse for low-latency inference,” in Proc. of MLSys, 2024.
+[1] I. Gim, G. Chen, S.-s. Lee, N. Sarda, A. Khandelwal, and L. Zhong, “Prompt cache: Modular attention reuse for low-latency inference,” In Proc. of MLSys, 2024.
 
 [2] OpenAI, “Prompt caching in the api,” https://openai.com/index/ api-prompt-caching/.
 
-[3] W. Chen, S. He, H. Qu, R. Zhang, S. Yang, P. Chen, Y. Zheng, B. Huai, and G. Chen, “IMPRESS: An Importance-Informed Multi-Tier prefix KV storage system for large language model inference,” in Proc. of USENIX FAST, 2025.
+[3] W. Chen, S. He, H. Qu, R. Zhang, S. Yang, P. Chen, Y. Zheng, B. Huai, and G. Chen, “IMPRESS: An Importance-Informed Multi-Tier prefix KV storage system for large language model inference,” In Proc. of USENIX FAST, 2025.
 
-[4] F. Chen, R. Lee, and X. Zhang, “Essential roles of exploiting internal parallelism of flash memory based solid state drives in high-speed data processing,” in Proc. of IEEE HPCA, 2011.
+[4] F. Chen, R. Lee, and X. Zhang, “Essential roles of exploiting internal parallelism of flash memory based solid state drives in high-speed data processing,” In Proc. of IEEE HPCA, 2011.
 
-[5] J. Wang, J. Han, X. Wei, S. Shen, D. Zhang, C. Fang, R. Chen, W. Yu, and H. Chen, “Kvcache cache in the wild: Characterizing and optimizing kvcache cache at a large cloud provider,” in Proc. of USENIX ATC, 2025
+[5] J. Wang, J. Han, X. Wei, S. Shen, D. Zhang, C. Fang, R. Chen, W. Yu, and H. Chen, “Kvcache cache in the wild: Characterizing and optimizing kvcache cache at a large cloud provider,” In Proc. of USENIX ATC, 2025.
