@@ -208,7 +208,7 @@ Second, architectures such as NVIDIA GH200 offer much higher host-accelerator ba
 # 10. References 
 [1] I. Gim, G. Chen, S.-s. Lee, N. Sarda, A. Khandelwal, and L. Zhong, “Prompt cache: Modular attention reuse for low-latency inference,” In Proc. of MLSys, 2024.
 
-[2] OpenAI, “Prompt caching in the api,” https://openai.com/index/ api-prompt-caching/.
+[2] OpenAI, “Prompt caching in the api,” https://openai.com/index/api-prompt-caching/.
 
 [3] W. Chen, S. He, H. Qu, R. Zhang, S. Yang, P. Chen, Y. Zheng, B. Huai, and G. Chen, “IMPRESS: An Importance-Informed Multi-Tier prefix KV storage system for large language model inference,” In Proc. of USENIX FAST, 2025.
 
