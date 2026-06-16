@@ -180,7 +180,7 @@ time fluctuations even under the optimized (OPT) configuration. Figure. 8b furth
 <div align="center"><em> Figure 8. I/O latency behavior under optimized SSD retrieval:
 
 (a) per-chunk I/O latency showing non-uniform service times,
-
+<br />
 and (b) time-varying I/O queue depth showing initial queue buildup and irregular request completion intervals. </em></div>  
 <br />
 
